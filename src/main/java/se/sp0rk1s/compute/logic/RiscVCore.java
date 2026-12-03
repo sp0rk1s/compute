@@ -1,24 +1,21 @@
 package se.sp0rk1s.compute.logic;
-
-import com.mojang.blaze3d.shaders.Program;
-
-import java.io.Console;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
 public final class RiscVCore {
 
-    private final static int LUI        = 0b0110111;
-    private final static int AUIPC      = 0b0010111;
-    private final static int JUMP       = 0b1101111;
-    private final static int JUMP_R     = 0b1100111;
-    private final static int BRANCH     = 0b1100011;
-    private final static int LOAD       = 0b0000011;
-    private final static int STORE      = 0b0100011;
-    private final static int INT_I_R    = 0b0010011;
-    private final static int INT_R_R    = 0b0110011;
-    private final static int FENCE      = 0b0001111;
-    private final static int ENV        = 0b1110011;
+    private final static byte LUI       = 0b0110111;
+    private final static byte AUIPC     = 0b0010111;
+    private final static byte JUMP      = 0b1101111;
+    private final static byte JUMP_R    = 0b1100111;
+    private final static byte BRANCH    = 0b1100011;
+    private final static byte LOAD      = 0b0000011;
+    private final static byte STORE     = 0b0100011;
+    private final static byte INT_I_R   = 0b0010011;
+    private final static byte INT_R_R   = 0b0110011;
+    private final static byte FENCE     = 0b0001111;
+    private final static byte ENV       = 0b1110011;
+    private final static byte ILLEGAL   = 0b0000000;
 
     private final static int OP_BEQ     = 0b000;
     private final static int OP_BNE     = 0b001;
@@ -60,11 +57,13 @@ public final class RiscVCore {
 
     public final ByteBuffer Memory;
 
-    private final int[] opcodeCache = new int[2048];
-    private final int[] rdCache     = new int[2048];
-    private final int[] rs1Cache    = new int[2048];
-    private final int[] rs2Cache    = new int[2048];
-    private final int[] immCache    = new int[2048];
+    private final int[]  pageTags    = new int[256 * 64];
+    private final byte[] opcodes     = new byte[256 * 64];
+    private final byte[] funct3Cache = new byte[256 * 64];
+    private final byte[] rdCache     = new byte[256 * 64];
+    private final byte[] rs1Cache    = new byte[256 * 64];
+    private final byte[] rs2Cache    = new byte[256 * 64];
+    private final int[]  immCache    = new int[256 * 64];
 
     private final int[] regs = new int[32];
     private int ProgramCounter = 0;
@@ -83,31 +82,23 @@ public final class RiscVCore {
     }
 
     public void Execute(int cycles) {
-        if (cycles <= 0) {
-            throw new IllegalArgumentException();
-        }
+        if (cycles <= 0) throw new IllegalArgumentException();
+
         int pc = ProgramCounter;
         for (int cycle = 0; cycle <= cycles; cycle++) {
-            int instruction = Memory.getInt(pc);
-            int opcode = instruction & (1 << 7) - 1;
-            switch (opcode) {
-                case LUI -> { // U-TYPE
-                    int imm = instruction & 0xFFFFF000;
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
-                    regs[rd] = imm;
-                } case AUIPC -> { // U-TYPE
-                    int imm = instruction & 0xFFFFF000;
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
-                    regs[rd] = pc + imm;
-                } case BRANCH -> { // B-TYPE
-                    int funct3 = (instruction >>> 12) & 0b111;
-                    int imm = (((instruction >> 31) << 12)
-                            | (((instruction >>> 7) & 0x1) << 11)
-                            | (((instruction >>> 25) & 0x3F) << 5)
-                            | (((instruction >>> 8) & 0xF) << 1)) - 4;
-                    int rs1 = (instruction >>> 15) & ((1 << 5) - 1);
-                    int rs2 = (instruction >>> 20) & ((1 << 5) - 1);
-                    switch (funct3) {
+            int pageNum = pc >>> 12;
+            int cacheSlot = pageNum & 0x3FF;
+            if (pageTags[cacheSlot] != pageNum) decodePage(pageNum, cacheSlot);
+            int idx = (cacheSlot << 10) | ((pc >>> 2) & 0x3FF);
+            int rd  = rdCache[idx];
+            int rs1 = rs1Cache[idx];
+            int rs2 = rs2Cache[idx];
+            int imm = immCache[idx];
+            int funct3 = funct3Cache[idx];
+            switch (opcodes[cacheSlot]) {
+                case LUI -> regs[rd] = imm;
+                case AUIPC -> regs[rd] = pc + imm;
+                case BRANCH -> { switch (funct3) {
                         case OP_BEQ  -> pc += regs[rs1] == regs[rs2] ? imm : 0;
                         case OP_BNE  -> pc += regs[rs1] != regs[rs2] ? imm : 0;
                         case OP_BLT  -> pc += regs[rs1] < regs[rs2] ? imm : 0;
@@ -115,25 +106,16 @@ public final class RiscVCore {
                         case OP_BGE  -> pc += regs[rs1] >= regs[rs2] ? imm : 0;
                         case OP_BGEU -> pc += Integer.compareUnsigned(regs[rs1], regs[rs2]) >= 0 ? imm: 0;
                     }
-                } case JUMP -> { // J-TYPE
-                    int imm = ((instruction >> 31) << 20)
-                            | (((instruction >>> 12) & 0xFF) << 12)
-                            | (((instruction >>> 20) & 0x1) << 11)
-                            | (((instruction >>> 21) & 0x3FF) << 1);
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
+                } case JUMP -> {
                     regs[rd] = pc + 4;
                     pc += imm - 4;
-                } case JUMP_R -> { // I-TYPE
-                    int imm = instruction >> 20;
-                    int rs1 = (instruction >>> 15) & ((1 << 5) - 1);
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
+                }
+                case JUMP_R -> { // I-TYPE
                     int addr = (regs[rs1] + imm) & 0xFFFFFFFE;
                     regs[rd] = pc + 4;
                     pc = addr - 4;
                 } case LOAD -> { // I-TYPE
-                    int funct3 = (instruction >>> 12) & 0b111;
-                    int addr = (instruction >> 20) + regs[(instruction >>> 15) & ((1 << 5) - 1)];
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
+                    int addr = imm + regs[rs1 & ((1 << 5) - 1)];
                     switch (funct3) {
                         case OP_LW  -> regs[rd] = Memory.getInt(addr);
                         case OP_LH  -> regs[rd] = Memory.getShort(addr);
@@ -142,21 +124,13 @@ public final class RiscVCore {
                         case OP_LBU -> regs[rd] = Memory.get(addr) & 0xFF;
                     }
                 } case STORE -> { // S-TYPE
-                    int funct3 = (instruction >>> 12) & 0b111;
-                    int imm = (instruction >> 25) << 5 | (instruction >>> 7) & 0b00011111;
-                    int rs1 = (instruction >>> 15) & ((1 << 5) - 1);
                     int addr = imm + regs[rs1];
-                    int rs2 = (instruction >>> 20) & ((1 << 5) - 1);
                     switch (funct3) {
                         case OP_SB -> Memory.put(addr, (byte) regs[rs2]);
                         case OP_SH -> Memory.putShort(addr, (short) regs[rs2]);
                         case OP_SW -> Memory.putInt(addr, regs[rs2]);
                     }
                 } case INT_I_R -> { // I-TYPE
-                    int funct3 = (instruction >>> 12) & 0b111;
-                    int imm = instruction >> 20;
-                    int rs1 = (instruction >>> 15) & ((1 << 5) - 1);
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
                     switch (funct3) {
                         case OP_ADDI   -> regs[rd] = regs[rs1] + imm;
                         case OP_SLTI   -> regs[rd] = (regs[rs1] < imm) ? 1 : 0;
@@ -172,18 +146,35 @@ public final class RiscVCore {
                         }
                     }
                 } case INT_R_R -> { // R-TYPE
-                    int funct3 = (instruction >>> 12) & 0b111;
-                    int funct7 = (instruction >>> 25) & 0b1111111;
-                    int rs1 = (instruction >>> 15) & ((1 << 5) - 1);
-                    int rs2 = (instruction >>> 20) & ((1 << 5) - 1);
-                    int rd = (instruction >>> 7) & ((1 << 5) - 1);
                     switch (funct3) {
-                        case OP_ADDSUB -> regs[rd] = funct7 != 0b0100000 ? regs[rs1] + regs[rs2] : regs[rs1] - regs[rs2];
+                        case OP_ADDSUB -> regs[rd] = imm != 0b0100000 ? regs[rs1] + regs[rs2] : regs[rs1] - regs[rs2];
+                        case OP_SLL    -> regs[rd] = regs[rs1] << (regs[rs2] & 0x1F);
+                        case OP_SLT    -> regs[rd] = regs[rs1] < regs[rs2] ? 1 : 0;
+                        case OP_SLTU   -> regs[rd] = (Integer.compareUnsigned(regs[rs1], regs[rs2]) < 0) ? 1 : 0;
+                        case OP_XOR    -> regs[rd] = regs[rs1] ^ regs[rs2];
+                        case OP_SRLSRA -> regs[rd] = imm != 0b0100000 ? regs[rs1] << (regs[rs2] & 0x1F) : regs[rs1] >> (regs[rs2] & 0x1F);
+                        case OP_OR     -> regs[rd] = regs[rs1] | regs[rs2];
+                        case OP_AND    -> regs[rd] = regs[rs1] & regs[rs2];
+                    }
+                } case FENCE -> { // R-TYPE
+                    switch (funct3) {
+                        case OP_ADDSUB -> regs[rd] = imm != 0b0100000 ? regs[rs1] + regs[rs2] : regs[rs1] - regs[rs2];
                         case OP_SLL    -> regs[rd] = regs[rs1] >>> (regs[rs2] & 0x1F);
                         case OP_SLT    -> regs[rd] = regs[rs1] < regs[rs2] ? 1 : 0;
                         case OP_SLTU   -> regs[rd] = (Integer.compareUnsigned(regs[rs1], regs[rs2]) < 0) ? 1 : 0;
                         case OP_XOR    -> regs[rd] = regs[rs1] ^ regs[rs2];
-                        case OP_SRLSRA -> regs[rd] = funct7 != 0b0100000 ? regs[rs1] << (regs[rs2] & 0x1F) : regs[rs1] >> (regs[rs2] & 0x1F);
+                        case OP_SRLSRA -> regs[rd] = imm != 0b0100000 ? regs[rs1] << (regs[rs2] & 0x1F) : regs[rs1] >> (regs[rs2] & 0x1F);
+                        case OP_OR     -> regs[rd] = regs[rs1] | regs[rs2];
+                        case OP_AND    -> regs[rd] = regs[rs1] & regs[rs2];
+                    }
+                } case ENV -> { // R-TYPE
+                    switch (funct3) {
+                        case OP_ADDSUB -> regs[rd] = imm != 0b0100000 ? regs[rs1] + regs[rs2] : regs[rs1] - regs[rs2];
+                        case OP_SLL    -> regs[rd] = regs[rs1] >>> (regs[rs2] & 0x1F);
+                        case OP_SLT    -> regs[rd] = regs[rs1] < regs[rs2] ? 1 : 0;
+                        case OP_SLTU   -> regs[rd] = (Integer.compareUnsigned(regs[rs1], regs[rs2]) < 0) ? 1 : 0;
+                        case OP_XOR    -> regs[rd] = regs[rs1] ^ regs[rs2];
+                        case OP_SRLSRA -> regs[rd] = imm != 0b0100000 ? regs[rs1] << (regs[rs2] & 0x1F) : regs[rs1] >> (regs[rs2] & 0x1F);
                         case OP_OR     -> regs[rd] = regs[rs1] | regs[rs2];
                         case OP_AND    -> regs[rd] = regs[rs1] & regs[rs2];
                     }
@@ -195,8 +186,34 @@ public final class RiscVCore {
         ProgramCounter = pc;
     }
 
+    private void decodePage(int pageNum, int cacheSlot) {
+        int baseGuestAddr = pageNum << 12;
+        int baseCacheIdx  = cacheSlot << 10;
+        for (int i = 0; i < 256; i++) {
+            int instruction = Memory.getInt(baseGuestAddr + (i << 2));
+            int idx = baseCacheIdx + i;
+            rdCache[idx]     = (byte) ((instruction >>> 7 ) & 0b00011111);
+            rs1Cache[idx]    = (byte) ((instruction >>> 15) & 0b00011111);
+            rs2Cache[idx]    = (byte) ((instruction >>> 20) & 0b00011111);
+            funct3Cache[idx] = (byte) ((instruction >>> 12) & 0b00000111);
+            byte opcode      = (byte) (instruction & (1 << 7) - 1);
+            opcodes[idx]     = opcode;
+            switch (opcode) {
+                case INT_I_R, LOAD, JUMP_R -> immCache[idx] = instruction >> 20;
+                case STORE -> immCache[idx] = ((instruction >> 20) & 0xFFFFFFE0) | ((instruction >>> 7) & 0x1F);
+                case LUI, AUIPC -> immCache[idx] = instruction & 0xFFFFF000;
+                case INT_R_R -> immCache[idx] = instruction >> 25;
+                case BRANCH -> immCache[idx] = ((instruction >>  19) & 0xFFFFF000) | ((instruction <<  4 ) & 0x00000800)
+                        | ((instruction >>> 20) & 0x000007E0) | ((instruction >>> 7 ) & 0x0000001E);
+                case JUMP -> immCache[idx] = ((instruction >> 11) & 0xFFF00000) | (instruction & 0x000FF000) |
+                        ((instruction >>> 9)  & 0x00000800) | ((instruction >>> 20) & 0x000007FE);
+            }
+        }
+        pageTags[cacheSlot] = pageNum;
+    }
+
     public static void main(String[] args) {
-        var core = new RiscVCore(4096);
+        var core = new RiscVCore(4096*4096);
         long startTime = System.nanoTime();
         core.Execute(100000000);
         long endTime = System.nanoTime();
