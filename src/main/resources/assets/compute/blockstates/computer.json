@@ -5,9 +5,14 @@
     "facing=south,half=lower": { "model": "compute:block/computer_lower", "y": 180 },
     "facing=west,half=lower": { "model": "compute:block/computer_lower", "y": -90 },
 
-    "facing=north,half=upper": { "model": "compute:block/computer_upper" },
-    "facing=east,half=upper": { "model": "compute:block/computer_upper", "y": 90 },
-    "facing=south,half=upper": { "model": "compute:block/computer_upper", "y": 180 },
-    "facing=west,half=upper": { "model": "compute:block/computer_upper", "y": -90 }
+    "facing=north,half=upper,head=false": { "model": "compute:block/computer_upper" },
+    "facing=east,half=upper,head=false": { "model": "compute:block/computer_upper", "y": 90 },
+    "facing=south,half=upper,head=false": { "model": "compute:block/computer_upper", "y": 180 },
+    "facing=west,half=upper,head=false": { "model": "compute:block/computer_upper", "y": -90 },
+
+    "facing=north,half=upper,head=true": { "model": "compute:block/computer_upper_head" },
+    "facing=east,half=upper,head=true": { "model": "compute:block/computer_upper_head", "y": 90 },
+    "facing=south,half=upper,head=true": { "model": "compute:block/computer_upper_head", "y": 180 },
+    "facing=west,half=upper,head=true": { "model": "compute:block/computer_upper_head", "y": -90 }
   }
 }

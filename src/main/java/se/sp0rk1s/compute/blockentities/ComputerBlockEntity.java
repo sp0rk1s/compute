@@ -16,6 +16,6 @@ public class ComputerBlockEntity extends BlockEntity {
     public static final String ID = "computer";
 
     public ComputerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TAPE_DRIVE.get(), pos, state);
+        super(ModBlockEntities.COMPUTER.get(), pos, state);
     }
 }

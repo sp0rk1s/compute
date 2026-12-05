@@ -25,7 +25,7 @@ public final class ModBlockEntities {
       );
 
     public static final Supplier<BlockEntityType<ComputerBlockEntity>> COMPUTER =
-      BLOCK_ENTITIES.register("computer", () ->
+      BLOCK_ENTITIES.register(ComputerBlock.ID, () ->
         BlockEntityType.Builder.of(ComputerBlockEntity::new, ModBlocks.COMPUTER.get()).build(null)
       );
 }

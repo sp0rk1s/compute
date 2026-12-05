@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 // Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import se.sp0rk1s.compute.blockentities.ComputerBlockEntity;
 import se.sp0rk1s.compute.blockentities.TapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
 
@@ -34,11 +35,12 @@ import javax.annotation.Nullable;
 public class ComputerBlock extends BaseEntityBlock {
     public static final String ID = "computer";
     public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
-    public static final MapCodec<TapeDriveBlock> CODEC = simpleCodec(TapeDriveBlock::new);
+    public static final MapCodec<ComputerBlock> CODEC = simpleCodec(ComputerBlock::new);
 
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
+    public static final BooleanProperty HEAD = BooleanProperty.create("head");
 
     public ComputerBlock(BlockBehaviour.Properties properties) {
         super(properties
@@ -46,11 +48,11 @@ public class ComputerBlock extends BaseEntityBlock {
           .explosionResistance(3.0f)
           .sound(SoundType.COPPER)
         );
-
         registerDefaultState(stateDefinition.any()
           .setValue(HALF, DoubleBlockHalf.LOWER)
           .setValue(FACING, Direction.NORTH)
           .setValue(ON, false)
+          .setValue(HEAD, false)
         );
     }
 
@@ -61,7 +63,7 @@ public class ComputerBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HALF, FACING, ON);
+        builder.add(HALF, FACING, ON, HEAD);
     }
 
     @Override
@@ -100,7 +102,7 @@ public class ComputerBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER
-          ? new TapeDriveBlockEntity(pos, state)
+          ? new ComputerBlockEntity(pos, state)
           : null;
     }
 

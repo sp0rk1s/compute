@@ -19,8 +19,8 @@
   "block.compute.rose_glass": "Rose Glass",
   "block.compute.rose_glass_pane": "Rose Glass Pane",
 
-  "item.compute.computer": "Computer",
-  "item.compute.tape_drive": "Tape Drive",
+  "block.compute.computer": "Computer",
+  "block.compute.tape_drive": "Tape Drive",
 
   "item.compute.sodium_carbonate": "Sodium Carbonate",
 
