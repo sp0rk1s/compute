@@ -2,7 +2,7 @@
 	"ambientocclusion": false,
 	"shade": false,
 	"textures": {
-		"texture": "compute:block/mainframe/tape_drive_reel"
+		"texture": "compute:block/mainframe/high_speed_tape_drive_reel"
 	},
 	"elements": [
 		{

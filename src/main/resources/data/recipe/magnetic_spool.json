@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "TST",
+    " T "
+  ],
+  "key": {
+    "T": "compute:magnetic_tape",
+    "S": "compute:large_spool"
+  },
+  "result": {
+    "id": "compute:magnetic_spool",
+    "count": 1
+  }
+}

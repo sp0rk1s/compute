@@ -21,7 +21,6 @@ public class RandomAccessMemoryModuleItem extends Item {
 	public RandomAccessMemoryModuleItem(Item.Properties properties) {
 		super(properties
 		  .rarity(Rarity.UNCOMMON)
-		  //.stacksTo(1)
 		  .component(MEMORY_SIZE, 1024)
 		);
 	}

@@ -22,4 +22,16 @@ public class ModComponents {
 		.persistent(ExtraCodecs.POSITIVE_INT)
 		.networkSynchronized(ByteBufCodecs.VAR_INT)
 		.build());
+
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TAPE_CAPACITY =
+	  COMPONENTS.register("tape_capacity", () -> DataComponentType.<Integer>builder()
+		.persistent(ExtraCodecs.POSITIVE_INT)
+		.networkSynchronized(ByteBufCodecs.VAR_INT)
+		.build());
+
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> DISK_ID =
+	  COMPONENTS.register("disk_id", () -> DataComponentType.<Integer>builder()
+		.persistent(ExtraCodecs.POSITIVE_INT)
+		.networkSynchronized(ByteBufCodecs.INT)
+		.build());
 }

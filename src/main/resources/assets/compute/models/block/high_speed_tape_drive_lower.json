@@ -2,7 +2,7 @@
   "textures": {
     "particle": "create:block/andesite_block",
     "lower_body": "compute:block/mainframe/mainframe_lower_body",
-    "lower_front": "compute:block/mainframe/tape_drive_lower_front",
+    "lower_front": "compute:block/mainframe/high_speed_tape_drive_lower_front",
     "body": "create:block/andesite_block"
   },
   "render_type": "minecraft:cutout",

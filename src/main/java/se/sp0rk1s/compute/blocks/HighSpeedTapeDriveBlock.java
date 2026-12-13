@@ -4,6 +4,7 @@ package se.sp0rk1s.compute.blocks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,23 +26,25 @@ import net.minecraft.world.level.block.state.BlockState;
 // Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import se.sp0rk1s.compute.blockentities.TapeDriveBlockEntity;
+import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
+import se.sp0rk1s.compute.registration.ModItems;
+import se.sp0rk1s.compute.registration.ModTags;
 
 // Java
 import javax.annotation.Nullable;
 
-public class TapeDriveBlock extends BaseEntityBlock {
-	public static final String ID = "tape_drive";
+public class HighSpeedTapeDriveBlock extends BaseEntityBlock {
+	public static final String ID = "high_speed_tape_drive";
 	public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
-	public static final MapCodec<TapeDriveBlock> CODEC = simpleCodec(TapeDriveBlock::new);
+	public static final MapCodec<HighSpeedTapeDriveBlock> CODEC = simpleCodec(HighSpeedTapeDriveBlock::new);
 
 	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty LOADED = BooleanProperty.create("loaded");
 	public static final BooleanProperty ON = BooleanProperty.create("on");
 
-	public TapeDriveBlock(BlockBehaviour.Properties properties) {
+	public HighSpeedTapeDriveBlock(BlockBehaviour.Properties properties) {
 		super(properties
 		  .destroyTime(4.0f)
 		  .explosionResistance(3.0f)
@@ -60,7 +63,7 @@ public class TapeDriveBlock extends BaseEntityBlock {
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
 		return level.isClientSide
-		  ? createTickerHelper(type, ModBlockEntities.TAPE_DRIVE.get(), TapeDriveBlockEntity::clientTick)
+		  ? createTickerHelper(type, ModBlockEntities.HIGH_SPEED_TAPE_DRIVE.get(), HighSpeedTapeDriveBlockEntity::clientTick)
 		  : null;
 	}
 
@@ -110,7 +113,7 @@ public class TapeDriveBlock extends BaseEntityBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return state.getValue(HALF) == DoubleBlockHalf.LOWER
-		  ? new TapeDriveBlockEntity(pos, state)
+		  ? new HighSpeedTapeDriveBlockEntity(pos, state)
 		  : null;
 	}
 
@@ -121,7 +124,24 @@ public class TapeDriveBlock extends BaseEntityBlock {
 
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-		return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+		// Fail conditions
+		if (state.getValue(LOADED) || !stack.is(ModItems.MAGNETIC_SPOOL)) return ItemInteractionResult.FAIL;
+		BlockPos lowerPos = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
+		? pos.below()
+		: pos;
+		HighSpeedTapeDriveBlockEntity blockEntity = ModBlockEntities.HIGH_SPEED_TAPE_DRIVE.get().getBlockEntity(level, lowerPos);
+		if (blockEntity == null) return ItemInteractionResult.FAIL;
+		// Client
+		if (level.isClientSide) return ItemInteractionResult.CONSUME;
+		// Server
+        blockEntity.tape.setStackInSlot(0, stack);
+		state.setValue(LOADED, true);
+		return ItemInteractionResult.CONSUME;
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+		return super.useWithoutItem(state, level, pos, player, hitResult);
 	}
 
 	@Override

@@ -18,12 +18,12 @@ import net.minecraft.resources.ResourceLocation;
 
 
 // Compute
-import se.sp0rk1s.compute.blockentities.TapeDriveBlockEntity;
-import se.sp0rk1s.compute.blocks.TapeDriveBlock;
+import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
+import se.sp0rk1s.compute.blocks.HighSpeedTapeDriveBlock;
 
-public class TapeDriveRenderer implements BlockEntityRenderer<TapeDriveBlockEntity> {
+public class TapeDriveRenderer implements BlockEntityRenderer<HighSpeedTapeDriveBlockEntity> {
 	public static final ModelResourceLocation REEL_MODEL = ModelResourceLocation.standalone(
-	  ResourceLocation.fromNamespaceAndPath("compute", "block/tape_drive_reel"));
+	  ResourceLocation.fromNamespaceAndPath("compute", "block/high_speed_tape_drive_reel"));
 
 	public TapeDriveRenderer(BlockEntityRendererProvider.Context context) {
 		// grab things you need here, e.g. context.getBlockRenderDispatcher()
@@ -49,7 +49,7 @@ public class TapeDriveRenderer implements BlockEntityRenderer<TapeDriveBlockEnti
 
 	@Override
 	public void render(
-	  TapeDriveBlockEntity blockEntity,
+	  HighSpeedTapeDriveBlockEntity blockEntity,
 	  float partialTick,
 	  PoseStack poseStack,
 	  MultiBufferSource buffer,
@@ -63,7 +63,7 @@ public class TapeDriveRenderer implements BlockEntityRenderer<TapeDriveBlockEnti
 		// Rotate to match facing
 		poseStack.pushPose();
 		poseStack.translate(0.5, 0.0, 0.5);
-		Direction direction = blockEntity.getBlockState().getValue(TapeDriveBlock.FACING);
+		Direction direction = blockEntity.getBlockState().getValue(HighSpeedTapeDriveBlock.FACING);
 		poseStack.mulPose(Axis.YP.rotationDegrees(-direction.toYRot() + 180.0f));
 		poseStack.translate(-0.5, 0.0, -0.5);
 

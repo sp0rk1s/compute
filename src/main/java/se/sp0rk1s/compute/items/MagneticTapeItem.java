@@ -4,10 +4,10 @@ package se.sp0rk1s.compute.items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
-public class TapeItem extends Item {
-	public static final String ID = "tape";
+public class MagneticTapeItem extends Item {
+	public static final String ID = "magnetic_tape";
 
-	public TapeItem(Item.Properties properties) {
+	public MagneticTapeItem(Item.Properties properties) {
 		super(properties
 		  .rarity(Rarity.COMMON)
 		);

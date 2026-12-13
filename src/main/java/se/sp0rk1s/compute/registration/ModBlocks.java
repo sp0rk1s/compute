@@ -15,8 +15,8 @@ public final class ModBlocks {
 
     // BLOCK ENTITIES
 
-    public static final DeferredBlock<TapeDriveBlock> TAPE_DRIVE =
-      BLOCKS.registerBlock(TapeDriveBlock.ID, TapeDriveBlock::new);
+    public static final DeferredBlock<HighSpeedTapeDriveBlock> HIGH_SPEED_TAPE_DRIVE =
+      BLOCKS.registerBlock(HighSpeedTapeDriveBlock.ID, HighSpeedTapeDriveBlock::new);
 
     public static final DeferredBlock<ComputerBlock> COMPUTER =
       BLOCKS.registerBlock(ComputerBlock.ID, ComputerBlock::new);

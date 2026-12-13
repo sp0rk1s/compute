@@ -20,13 +20,13 @@ import se.sp0rk1s.compute.blockentities.ComputerBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlocks;
 
 public class ComputerBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
-	private final BlockEntityRenderDispatcher dispatcher;
+	//private final BlockEntityRenderDispatcher dispatcher;
 	private final BlockRenderDispatcher blockRenderer;
 	private ComputerBlockEntity dummyBlockEntity;
 
 	public ComputerBlockEntityWithoutLevelRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
 		super(dispatcher, modelSet);
-		this.dispatcher = dispatcher;
+		//this.dispatcher = dispatcher;
 		this.blockRenderer = Minecraft.getInstance().getBlockRenderer();
 	}
 
@@ -44,7 +44,7 @@ public class ComputerBlockEntityWithoutLevelRenderer extends BlockEntityWithoutL
 
 		// Lower half
 		BlockState lowerState = ModBlocks.COMPUTER.get().defaultBlockState()
-		  .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER); // (Use your actual property name if custom)
+		  .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER);
 
 		poseStack.pushPose();
 		poseStack.translate(-0.5F, 0.0F, -0.5F);

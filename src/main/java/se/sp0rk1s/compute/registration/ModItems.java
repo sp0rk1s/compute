@@ -16,25 +16,41 @@ public class ModItems {
 	// ITEMS
 
 	public static final DeferredItem<Item> ADVANCED_INTEGRATED_CIRCUIT_DIE =
-	  ITEMS.registerItem(AdvancedIntegratedCircuitDieItem.ID, AdvancedIntegratedCircuitDieItem::new);
+		ITEMS.registerItem(AdvancedIntegratedCircuitDieItem.ID, AdvancedIntegratedCircuitDieItem::new);
 
 	public static final DeferredItem<Item> RANDOM_ACCESS_MEMORY_MODULE =
-	  ITEMS.registerItem(RandomAccessMemoryModuleItem.ID, RandomAccessMemoryModuleItem::new);
+		ITEMS.registerItem(RandomAccessMemoryModuleItem.ID, RandomAccessMemoryModuleItem::new);
 
 	public static final DeferredItem<Item> READ_ONLY_MEMORY_MODULE =
-	  ITEMS.registerItem(ReadOnlyMemoryModuleItem.ID, ReadOnlyMemoryModuleItem::new);
+		ITEMS.registerItem(ReadOnlyMemoryModuleItem.ID, ReadOnlyMemoryModuleItem::new);
 
-	public static final DeferredItem<Item> TAPE =
-	  ITEMS.registerItem(TapeItem.ID, TapeItem::new);
 
-	public static final DeferredItem<Item> CERAMIC_BLEND_ITEM =
-	  ITEMS.registerItem(CeramicBlendItem.ID, CeramicBlendItem::new);
+	public static final DeferredItem<Item> MAGNETIC_TAPE =
+		ITEMS.registerItem(MagneticTapeItem.ID, MagneticTapeItem::new);
+
+	public static final DeferredItem<Item> LARGE_SPOOL =
+		ITEMS.registerItem(LargeSpoolItem.ID, LargeSpoolItem::new);
+
+	public static final DeferredItem<Item> MAGNETIC_SPOOL =
+		ITEMS.registerItem(MagneticSpoolItem.ID, MagneticSpoolItem::new);
+
+
+	public static final DeferredItem<Item> PUNCH_CARD_BUNDLE =
+		ITEMS.registerItem(PunchCardBundleItem.ID, PunchCardBundleItem::new);
+
+
+	public static final DeferredItem<Item> CERAMIC_BLEND =
+		ITEMS.registerItem(CeramicBlendItem.ID, CeramicBlendItem::new);
+
+	public static final DeferredItem<Item> SODIUM_CARBONATE =
+		ITEMS.registerItem(SodiumCarbonateItem.ID, SodiumCarbonateItem::new);
+
 
 	// OTHER
 
-	public static final DeferredItem<BlockItem> TAPE_DRIVE_ITEM =
-	  ITEMS.registerSimpleBlockItem(TapeDriveBlock.ID, ModBlocks.TAPE_DRIVE);
+	public static final DeferredItem<BlockItem> HIGH_SPEED_TAPE_DRIVE_ITEM =
+		ITEMS.registerSimpleBlockItem(HighSpeedTapeDriveBlock.ID, ModBlocks.HIGH_SPEED_TAPE_DRIVE);
 
 	public static final DeferredItem<BlockItem> COMPUTER_ITEM =
-	  ITEMS.registerSimpleBlockItem(ComputerBlock.ID, ModBlocks.COMPUTER);
+		ITEMS.registerSimpleBlockItem(ComputerBlock.ID, ModBlocks.COMPUTER);
 }

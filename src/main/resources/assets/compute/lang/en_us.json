@@ -7,10 +7,15 @@
   "item.compute.unfired_ceramic_substrate": "Unfired Ceramic Substrate",
   "item.compute.ceramic_substrate": "Ceramic Substrate",
   "item.compute.traced_ceramic_substrate": "Traced Ceramic Substrate",
+  "item.compute.sodium_carbonate": "Sodium Carbonate",
+
+  "item.compute.large_spool": "Large Empty Spool",
+  "item.compute.magnetic_spool": "Magnetic Spool",
+  "item.compute.magnetic_tape": "Magnetic Tape",
+  "item.compute.punch_card_bundle": "Punch Card Bundle",
 
   "item.compute.random_access_memory_module": "Random Access Memory",
   "item.compute.read_only_memory_module": "Read Only Memory",
-  "item.compute.solid_state_memory_module": "",
 
   "item.compute.advanced_integrated_circuit_die": "Advanced IC Die",
 
@@ -21,8 +26,8 @@
 
   "block.compute.computer": "Computer",
   "block.compute.tape_drive": "Tape Drive",
-
-  "item.compute.sodium_carbonate": "Sodium Carbonate",
+  "block.compute.high_speed_tape_drive": "High Speed Tape Drive",
+  "block.compute.disk_drive": "Disk Drive",
 
   "creativetab.compute.tab": "Compute",
 

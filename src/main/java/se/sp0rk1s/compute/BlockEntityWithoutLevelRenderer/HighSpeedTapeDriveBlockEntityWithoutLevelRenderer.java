@@ -10,24 +10,23 @@ import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 
 // Compute
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import se.sp0rk1s.compute.blockentities.TapeDriveBlockEntity;
+import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlocks;
 
-public class TapeDriveBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
-	private final BlockEntityRenderDispatcher dispatcher;
+public class HighSpeedTapeDriveBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
+	//private final BlockEntityRenderDispatcher dispatcher;
 	private final BlockRenderDispatcher blockRenderer;
-	private TapeDriveBlockEntity dummyBlockEntity;
+	private HighSpeedTapeDriveBlockEntity dummyBlockEntity;
 
-	public TapeDriveBlockEntityWithoutLevelRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
+	public HighSpeedTapeDriveBlockEntityWithoutLevelRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
 		super(dispatcher, modelSet);
-		this.dispatcher = dispatcher;
+		//this.dispatcher = dispatcher;
 		this.blockRenderer = Minecraft.getInstance().getBlockRenderer();
 	}
 
@@ -44,7 +43,7 @@ public class TapeDriveBlockEntityWithoutLevelRenderer extends BlockEntityWithout
 		poseStack.translate(0.5F, 0.0F, 0.5F);
 
 		// Lower half
-		BlockState lowerState = ModBlocks.TAPE_DRIVE.get().defaultBlockState()
+		BlockState lowerState = ModBlocks.HIGH_SPEED_TAPE_DRIVE.get().defaultBlockState()
 		  .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER); // (Use your actual property name if custom)
 
 		poseStack.pushPose();
@@ -53,7 +52,7 @@ public class TapeDriveBlockEntityWithoutLevelRenderer extends BlockEntityWithout
 		poseStack.popPose();
 
 		// Upper half
-		BlockState upperState = ModBlocks.TAPE_DRIVE.get().defaultBlockState()
+		BlockState upperState = ModBlocks.HIGH_SPEED_TAPE_DRIVE.get().defaultBlockState()
 		  .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER);
 
 		poseStack.pushPose();

@@ -19,9 +19,9 @@ public final class ModBlockEntities {
 
     // BLOCK ENTITIES
 
-    public static final Supplier<BlockEntityType<TapeDriveBlockEntity>> TAPE_DRIVE =
-      BLOCK_ENTITIES.register(TapeDriveBlock.ID, () ->
-        BlockEntityType.Builder.of(TapeDriveBlockEntity::new, ModBlocks.TAPE_DRIVE.get()).build(null)
+    public static final Supplier<BlockEntityType<HighSpeedTapeDriveBlockEntity>> HIGH_SPEED_TAPE_DRIVE =
+      BLOCK_ENTITIES.register(HighSpeedTapeDriveBlock.ID, () ->
+        BlockEntityType.Builder.of(HighSpeedTapeDriveBlockEntity::new, ModBlocks.HIGH_SPEED_TAPE_DRIVE.get()).build(null)
       );
 
     public static final Supplier<BlockEntityType<ComputerBlockEntity>> COMPUTER =

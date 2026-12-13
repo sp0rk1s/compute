@@ -18,14 +18,23 @@ public class ModCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTE_TAB =
       CREATIVE_TABS.register("compute_tab", () -> CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.compute"))
-        .icon(() -> new ItemStack(ModBlocks.COMPUTER.get()))
+        .icon(() -> new ItemStack(ModItems.MAGNETIC_SPOOL.get()))
         .displayItems((params, output) -> {
             output.accept(ModBlocks.COMPUTER);
+            output.accept(ModItems.HIGH_SPEED_TAPE_DRIVE_ITEM);
+
             output.accept(ModItems.RANDOM_ACCESS_MEMORY_MODULE);
-            output.accept(ModItems.CERAMIC_BLEND_ITEM);
             output.accept(ModItems.READ_ONLY_MEMORY_MODULE);
             output.accept(ModItems.ADVANCED_INTEGRATED_CIRCUIT_DIE);
-            output.accept(ModItems.TAPE_DRIVE_ITEM);
+
+            output.accept(ModItems.LARGE_SPOOL);
+            output.accept(ModItems.MAGNETIC_SPOOL);
+            output.accept(ModItems.MAGNETIC_TAPE);
+
+            output.accept(ModItems.PUNCH_CARD_BUNDLE);
+
+            output.accept(ModItems.CERAMIC_BLEND);
+            output.accept(ModItems.SODIUM_CARBONATE);
         })
         .build());
 

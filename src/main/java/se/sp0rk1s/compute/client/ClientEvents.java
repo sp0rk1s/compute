@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 // Compute
-import se.sp0rk1s.compute.BlockEntityWithoutLevelRenderer.TapeDriveBlockEntityWithoutLevelRenderer;
+import se.sp0rk1s.compute.BlockEntityWithoutLevelRenderer.HighSpeedTapeDriveBlockEntityWithoutLevelRenderer;
 import se.sp0rk1s.compute.client.renderer.TapeDriveRenderer;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
 import se.sp0rk1s.compute.registration.ModItems;
@@ -23,7 +23,7 @@ import se.sp0rk1s.compute.registration.ModItems;
 public class ClientEvents {
 	@SubscribeEvent
 	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerBlockEntityRenderer(ModBlockEntities.TAPE_DRIVE.get(), TapeDriveRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.HIGH_SPEED_TAPE_DRIVE.get(), TapeDriveRenderer::new);
 	}
 	@SubscribeEvent
 	public static void registerModels(ModelEvent.RegisterAdditional event) {
@@ -32,16 +32,16 @@ public class ClientEvents {
 	@SubscribeEvent
 	public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
 		event.registerItem(new IClientItemExtensions() {
-			private TapeDriveBlockEntityWithoutLevelRenderer renderer;
+			private HighSpeedTapeDriveBlockEntityWithoutLevelRenderer renderer;
 
 			@Override
 			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
 				if (renderer == null) {
 					Minecraft minecraft = Minecraft.getInstance();
-					renderer = new TapeDriveBlockEntityWithoutLevelRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
+					renderer = new HighSpeedTapeDriveBlockEntityWithoutLevelRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
 				}
 				return renderer;
 			}
-		}, ModItems.TAPE_DRIVE_ITEM.get());
+		}, ModItems.HIGH_SPEED_TAPE_DRIVE_ITEM.get());
 	}
 }
