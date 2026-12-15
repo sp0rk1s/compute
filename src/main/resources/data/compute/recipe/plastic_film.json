@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "compute:polymer"
+    }
+  ],
+  "results": [
+    {
+      "id": "compute:plastic_film"
+    }
+  ]
+}

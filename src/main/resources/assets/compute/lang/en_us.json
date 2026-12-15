@@ -8,11 +8,14 @@
   "item.compute.ceramic_substrate": "Ceramic Substrate",
   "item.compute.traced_ceramic_substrate": "Traced Ceramic Substrate",
   "item.compute.sodium_carbonate": "Sodium Carbonate",
+  "item.compute.polymer": "Polymer",
+  "item.compute.iron_dust": "Iron Dust",
 
   "item.compute.magnetic_slurry_bucket": "Magnetic Slurry Bucket",
   "item.compute.large_spool": "Large Empty Spool",
   "item.compute.magnetic_spool": "Magnetic Spool",
   "item.compute.magnetic_tape": "Magnetic Tape",
+  "item.compute.plastic_film": "Plastic Film",
   "item.compute.punch_card_bundle": "Punch Card Bundle",
 
   "item.compute.random_access_memory_module": "Random Access Memory",

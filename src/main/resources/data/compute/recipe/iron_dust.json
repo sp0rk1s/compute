@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_iron"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "id": "compute:iron_dust"
+    }
+  ]
+}

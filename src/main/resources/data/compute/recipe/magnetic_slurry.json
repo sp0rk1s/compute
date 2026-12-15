@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "compute:iron_dust",
+      "count": 8
+    }, {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "compute:magnetic_slurry",
+      "amount": 400
+    }
+  ]
+}

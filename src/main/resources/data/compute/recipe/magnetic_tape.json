@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "compute:plastic_film"
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "compute:magnetic_slurry",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "compute:magnetic_tape"
+    }
+  ]
+}
