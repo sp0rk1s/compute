@@ -18,7 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 
 
 // Compute
-import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import se.sp0rk1s.compute.blockEntities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.blocks.HighSpeedTapeDriveBlock;
 
 public class TapeDriveRenderer implements BlockEntityRenderer<HighSpeedTapeDriveBlockEntity> {
@@ -39,12 +40,12 @@ public class TapeDriveRenderer implements BlockEntityRenderer<HighSpeedTapeDrive
 	  int light,
 	  int overlay
 	) {
-		poseStack.pushPose();
-		poseStack.translate(cx, cy, 0);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
-		Minecraft.getInstance().getBlockRenderer().getModelRenderer()
-		  .renderModel(poseStack.last(), vc, null, model, 1f, 1f, 1f, light, overlay);
-		poseStack.popPose();
+			poseStack.pushPose();
+			poseStack.translate(cx, cy, 0);
+			poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
+			Minecraft.getInstance().getBlockRenderer().getModelRenderer()
+				.renderModel(poseStack.last(), vc, null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, null);
+			poseStack.popPose();
 	}
 
 	@Override

@@ -1,4 +1,4 @@
-package se.sp0rk1s.compute.blockentities;
+package se.sp0rk1s.compute.blockEntities;
 
 // Minecraft
 import net.minecraft.core.BlockPos;

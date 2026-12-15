@@ -1,12 +1,16 @@
 package se.sp0rk1s.compute.registration;
 
 // Neoforge
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 // Compute
 import se.sp0rk1s.compute.Compute;
 import se.sp0rk1s.compute.blocks.*;
+import se.sp0rk1s.compute.flowingFluids.MagneticSlurryFlowingFluid;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
@@ -20,4 +24,13 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ComputerBlock> COMPUTER =
       BLOCKS.registerBlock(ComputerBlock.ID, ComputerBlock::new);
+
+
+    // OTHER
+
+    public static final DeferredBlock<LiquidBlock> MAGNETIC_SLURRY_BLOCK =
+      BLOCKS.registerBlock(
+        MagneticSlurryFlowingFluid.ID,
+        properties -> new LiquidBlock(ModFluids.SOURCE_MAGNETIC_SLURRY.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+      );
 }

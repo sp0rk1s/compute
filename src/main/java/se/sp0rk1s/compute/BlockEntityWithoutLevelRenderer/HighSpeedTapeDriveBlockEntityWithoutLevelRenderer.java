@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
+import se.sp0rk1s.compute.blockEntities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlocks;
 
 public class HighSpeedTapeDriveBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {

@@ -9,6 +9,7 @@
   "item.compute.traced_ceramic_substrate": "Traced Ceramic Substrate",
   "item.compute.sodium_carbonate": "Sodium Carbonate",
 
+  "item.compute.magnetic_slurry_bucket": "Magnetic Slurry Bucket",
   "item.compute.large_spool": "Large Empty Spool",
   "item.compute.magnetic_spool": "Magnetic Spool",
   "item.compute.magnetic_tape": "Magnetic Tape",
@@ -25,9 +26,13 @@
   "block.compute.rose_glass_pane": "Rose Glass Pane",
 
   "block.compute.computer": "Computer",
+
+  "block.compute.drum_drive": "Drum Drive",
   "block.compute.tape_drive": "Tape Drive",
   "block.compute.high_speed_tape_drive": "High Speed Tape Drive",
   "block.compute.disk_drive": "Disk Drive",
+
+  "fluid.compute.magnetic_slurry": "Magnetic Slurry",
 
   "creativetab.compute.tab": "Compute",
 

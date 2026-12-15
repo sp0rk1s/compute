@@ -26,10 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
 // Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import se.sp0rk1s.compute.blockentities.HighSpeedTapeDriveBlockEntity;
+import se.sp0rk1s.compute.blockEntities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
 import se.sp0rk1s.compute.registration.ModItems;
-import se.sp0rk1s.compute.registration.ModTags;
 
 // Java
 import javax.annotation.Nullable;

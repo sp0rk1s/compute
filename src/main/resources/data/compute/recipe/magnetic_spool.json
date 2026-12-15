@@ -6,8 +6,12 @@
     " T "
   ],
   "key": {
-    "T": "compute:magnetic_tape",
-    "S": "compute:large_spool"
+    "T": {
+      "item": "compute:magnetic_tape"
+    },
+    "S": {
+      "item": "compute:large_spool"
+    }
   },
   "result": {
     "id": "compute:magnetic_spool",

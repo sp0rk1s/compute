@@ -30,6 +30,7 @@ public class ModCreativeTabs {
             output.accept(ModItems.LARGE_SPOOL);
             output.accept(ModItems.MAGNETIC_SPOOL);
             output.accept(ModItems.MAGNETIC_TAPE);
+            output.accept(ModItems.MAGNETIC_SLURRY_BUCKET);
 
             output.accept(ModItems.PUNCH_CARD_BUNDLE);
 

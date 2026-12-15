@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 // Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import se.sp0rk1s.compute.blockentities.ComputerBlockEntity;
+import se.sp0rk1s.compute.blockEntities.ComputerBlockEntity;
 
 // Java
 import javax.annotation.Nullable;

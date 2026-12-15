@@ -7,7 +7,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 // Compute
 import se.sp0rk1s.compute.Compute;
-import se.sp0rk1s.compute.blockentities.*;
+import se.sp0rk1s.compute.blockEntities.*;
 import se.sp0rk1s.compute.blocks.*;
 
 // Java

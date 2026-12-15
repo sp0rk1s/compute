@@ -24,10 +24,15 @@ public class Compute {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Compute(IEventBus modBus, ModContainer container) {
+
+        // Registration
         ModComponents.COMPONENTS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModFluids.FLUID_TYPES.register(modBus);
+        ModFluids.FLUIDS.register(modBus);
+
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
