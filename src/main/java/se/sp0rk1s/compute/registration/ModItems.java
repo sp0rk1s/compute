@@ -63,6 +63,9 @@ public class ModItems {
 	public static final DeferredItem<Item> POLYMER =
 		ITEMS.registerItem("polymer", Item::new);
 
+	public static final DeferredItem<Item> PLASTIC_SHEET =
+		ITEMS.registerItem("plastic_sheet", Item::new);
+
 
 	// OTHER
 

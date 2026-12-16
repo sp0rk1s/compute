@@ -1,14 +1,14 @@
 {
-  "type": "create:compacting",
-  "heat_requirement": "heated",
+  "type": "create:cutting",
   "ingredients": [
     {
-      "item": "compute:polymer"
+      "item": "compute:plastic_sheet"
     }
   ],
   "results": [
     {
-      "id": "compute:plastic_film"
+      "id": "compute:plastic_film",
+      "count": 4
     }
   ]
 }
