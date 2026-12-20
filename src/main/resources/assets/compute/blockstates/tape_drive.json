@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north,loaded=false": { "model": "compute:block/tape_drive" },
+    "facing=east,loaded=false": { "model": "compute:block/tape_drive", "y": 90 },
+    "facing=south,loaded=false": { "model": "compute:block/tape_drive", "y": 180 },
+    "facing=west,loaded=false": { "model": "compute:block/tape_drive", "y": -90 },
+
+    "facing=north,loaded=true,running=false,reading=false": { "model": "compute:block/tape_drive_loaded" },
+    "facing=east,loaded=true,running=false,reading=false": { "model": "compute:block/tape_drive_loaded", "y": 90 },
+    "facing=south,loaded=true,running=false,reading=false": { "model": "compute:block/tape_drive_loaded", "y": 180 },
+    "facing=west,loaded=true,running=false,reading=false": { "model": "compute:block/tape_drive_loaded", "y": -90 },
+
+    "facing=north,loaded=true,running=true,reading=false": { "model": "compute:block/tape_drive_running" },
+    "facing=east,loaded=true,running=true,reading=false": { "model": "compute:block/tape_drive_running", "y": 90 },
+    "facing=south,loaded=true,running=true,reading=false": { "model": "compute:block/tape_drive_running", "y": 180 },
+    "facing=west,loaded=true,running=true,reading=false": { "model": "compute:block/tape_drive_running", "y": -90 },
+
+    "facing=north,loaded=true,running=true,reading=true": { "model": "compute:block/tape_drive_reading" },
+    "facing=east,loaded=true,running=true,reading=true": { "model": "compute:block/tape_drive_reading", "y": 90 },
+    "facing=south,loaded=true,running=true,reading=true": { "model": "compute:block/tape_drive_reading", "y": 180 },
+    "facing=west,loaded=true,running=true,reading=true": { "model": "compute:block/tape_drive_reading", "y": -90 }
+  }
+}

@@ -22,6 +22,7 @@ public class ModCreativeTabs {
 			.icon(() -> new ItemStack(ModItems.MAGNETIC_SPOOL.get()))
 			.displayItems((params, output) -> {
 				output.accept(ModBlocks.COMPUTER);
+				output.accept(ModItems.TAPE_DRIVE_ITEM);
 				output.accept(ModItems.HIGH_SPEED_TAPE_DRIVE_ITEM);
 
 				output.accept(ModItems.RANDOM_ACCESS_MEMORY_MODULE);

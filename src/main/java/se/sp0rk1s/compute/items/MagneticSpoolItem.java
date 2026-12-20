@@ -19,9 +19,10 @@ public class MagneticSpoolItem extends Item {
 
 	public MagneticSpoolItem(Properties properties) {
 		super(properties
-		.rarity(Rarity.COMMON)
-		.component(ModComponents.TAPE_CAPACITY, 1048576)
-		.component(ModComponents.DISK_ID, 0) //TODO
+			.rarity(Rarity.COMMON)
+			.stacksTo(16)
+			.component(ModComponents.TAPE_CAPACITY, 1048576)
+			.component(ModComponents.DISK_ID, 0) //TODO
 		);
 	}
 

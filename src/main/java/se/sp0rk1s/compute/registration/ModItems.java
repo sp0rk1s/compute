@@ -7,8 +7,7 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import se.sp0rk1s.compute.blocks.ComputerBlock;
-import se.sp0rk1s.compute.blocks.HighSpeedTapeDriveBlock;
+import se.sp0rk1s.compute.blocks.*;
 import se.sp0rk1s.compute.items.*;
 
 // Compute
@@ -68,6 +67,9 @@ public class ModItems {
 
 
 	// OTHER
+
+	public static final DeferredItem<BlockItem> TAPE_DRIVE_ITEM =
+		ITEMS.registerSimpleBlockItem(TapeDriveBlock.ID, ModBlocks.TAPE_DRIVE);
 
 	public static final DeferredItem<BlockItem> HIGH_SPEED_TAPE_DRIVE_ITEM =
 		ITEMS.registerSimpleBlockItem(HighSpeedTapeDriveBlock.ID, ModBlocks.HIGH_SPEED_TAPE_DRIVE);

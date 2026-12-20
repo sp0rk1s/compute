@@ -1,4 +1,5 @@
 {
+  "format_version": "1.9.0",
   "textures": {
     "particle": "create:block/andesite_block",
     "upper_body": "compute:block/mainframe/mainframe_upper_body",
