@@ -19,6 +19,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 // Compute
 import se.sp0rk1s.compute.BlockEntityWithoutLevelRenderer.HighSpeedTapeDriveBlockEntityWithoutLevelRenderer;
 import se.sp0rk1s.compute.Compute;
+import se.sp0rk1s.compute.client.renderer.HighSpeedTapeDriveRenderer;
 import se.sp0rk1s.compute.client.renderer.TapeDriveRenderer;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
 import se.sp0rk1s.compute.registration.ModFluids;
@@ -28,12 +29,13 @@ import se.sp0rk1s.compute.registration.ModItems;
 public class ClientEvents {
 	@SubscribeEvent
 	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerBlockEntityRenderer(ModBlockEntities.HIGH_SPEED_TAPE_DRIVE.get(), TapeDriveRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.HIGH_SPEED_TAPE_DRIVE.get(), HighSpeedTapeDriveRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.TAPE_DRIVE.get(), TapeDriveRenderer::new);
 	}
 
 	@SubscribeEvent
 	public static void registerModels(ModelEvent.RegisterAdditional event) {
-		event.register(TapeDriveRenderer.REEL_MODEL);
+		event.register(HighSpeedTapeDriveRenderer.REEL_MODEL);
 	}
 
 	@SubscribeEvent

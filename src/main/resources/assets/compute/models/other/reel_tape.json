@@ -1,0 +1,21 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"particle": "minecraft:block/black_concrete",
+		"tape": "minecraft:block/black_concrete"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 1.1],
+			"to": [1, 0.25, 1.9],
+			"rotation": {"angle": 0, "axis": "z", "origin": [0, 0, 1.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#tape"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#tape"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#tape"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#tape"}
+			}
+		}
+	]
+}

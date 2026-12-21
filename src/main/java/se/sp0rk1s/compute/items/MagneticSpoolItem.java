@@ -21,20 +21,14 @@ public class MagneticSpoolItem extends Item {
 		super(properties
 			.rarity(Rarity.COMMON)
 			.stacksTo(16)
-			.component(ModComponents.TAPE_CAPACITY, 1048576)
 			.component(ModComponents.DISK_ID, 0) //TODO
 		);
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-		Integer size = stack.get(MEMORY_SIZE.get());
-		tooltipComponents.add(Component.literal("Capacity:").withStyle(ChatFormatting.GRAY));
-		if (size != null) {
-			tooltipComponents.add(Component.literal(" " + Utility.MetricPrefix(size)).withStyle(ChatFormatting.BLUE));
-		} else {
-			tooltipComponents.add(Component.literal(" 0 B").withStyle(ChatFormatting.BLUE));
-		}
 		super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+		tooltipComponents.add(Component.literal("Capacity:").withStyle(ChatFormatting.GRAY));
+		tooltipComponents.add(Component.literal(" 8 MB").withStyle(ChatFormatting.BLUE));
 	}
 }

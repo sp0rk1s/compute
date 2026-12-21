@@ -3,6 +3,8 @@ package se.sp0rk1s.compute.blocks;
 // Minecraft
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -25,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 // Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import se.sp0rk1s.compute.blockEntities.HighSpeedTapeDriveBlockEntity;
 import se.sp0rk1s.compute.blockEntities.TapeDriveBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlockEntities;
 import se.sp0rk1s.compute.registration.ModItems;
@@ -55,6 +58,14 @@ public class TapeDriveBlock extends BaseEntityBlock {
 			.setValue(RUNNING, false)
 			.setValue(READING, false)
 		);
+	}
+
+	@Nullable
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		return level.isClientSide
+			? createTickerHelper(type, ModBlockEntities.TAPE_DRIVE.get(), TapeDriveBlockEntity::clientTick)
+			: null;
 	}
 
 	@Override
@@ -110,6 +121,7 @@ public class TapeDriveBlock extends BaseEntityBlock {
 			}
 			blockEntity.setChanged();
 			level.setBlock(pos, state.setValue(LOADED, true), Block.UPDATE_ALL);
+			level.playSound(null, pos, SoundEvents.COPPER_GRATE_PLACE, SoundSource.BLOCKS, 1.0f, 1.0f);
 		}
 
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -127,6 +139,7 @@ public class TapeDriveBlock extends BaseEntityBlock {
 		if (!level.isClientSide) {
 			ItemStack spool = blockEntity.tape.extractItem(0, 1, false);
 			if (!spool.isEmpty()) {
+				level.playSound(null, pos, SoundEvents.COPPER_GRATE_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
 				if (player.getMainHandItem().isEmpty()) {
 					player.setItemInHand(InteractionHand.MAIN_HAND, spool);
 				} else {

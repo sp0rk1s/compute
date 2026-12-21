@@ -1,0 +1,51 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "minecraft:block/black_concrete",
+		"tape": "minecraft:block/black_concrete"
+	},
+	"elements": [
+		{
+			"from": [-1.036, -2.5, 1.1],
+			"to": [1.036, 2.5, 1.9],
+			"rotation": {"angle": 0, "axis": "z", "origin": [0, 0, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#tape"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#tape"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#tape"}
+			}
+		},
+		{
+			"from": [-2.5, -1.036, 1.1],
+			"to": [2.5, 1.036, 1.9],
+			"rotation": {"angle": -45, "axis": "z", "origin": [0, 0, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "rotation": 90, "texture": "#tape"},
+				"east": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#tape"},
+				"west": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#tape"}
+			}
+		},
+		{
+			"from": [-2.5, -1.036, 1.1],
+			"to": [2.5, 1.036, 1.9],
+			"rotation": {"angle": 0, "axis": "z", "origin": [0, 0, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "rotation": 90, "texture": "#tape"},
+				"east": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#tape"},
+				"west": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#tape"}
+			}
+		},
+		{
+			"from": [-2.5, -1.036, 1.1],
+			"to": [2.5, 1.036, 1.9],
+			"rotation": {"angle": 45, "axis": "z", "origin": [0, 0, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "rotation": 270, "texture": "#tape"},
+				"east": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#tape"},
+				"west": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#tape"}
+			}
+		}
+	]
+}
