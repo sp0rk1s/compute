@@ -32,6 +32,7 @@ public class Compute {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModFluids.FLUID_TYPES.register(modBus);
         ModFluids.FLUIDS.register(modBus);
+        ModSounds.SOUND_EVENTS.register(modBus);
 
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

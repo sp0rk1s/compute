@@ -6,7 +6,7 @@ public class Utility {
 	/// A string combined with the prefix and unit.<br/>
 	/// 1024 -> "1kB"
 	public static String MetricPrefix(int bytes) {
-		String[] units = {"B", "kB", "MB", "GB", "TB", "PB"};
+		String[] units = {"B", "kiB", "MiB", "GiB", "TiB", "PiB"};
 		int unit = (int)(Math.log(bytes) / Math.log(1024));
 		int newValue = bytes / (int)Math.pow(1024, unit);
 		return String.format("%,d %s", newValue, units[unit]);

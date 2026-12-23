@@ -29,6 +29,8 @@ public class ModCreativeTabs {
 				output.accept(ModItems.READ_ONLY_MEMORY_MODULE);
 				output.accept(ModItems.ADVANCED_INTEGRATED_CIRCUIT_DIE);
 
+				output.accept(ModItems.MAGNETIC_DISK);
+
 				output.accept(ModItems.LARGE_SPOOL);
 				output.accept(ModItems.MAGNETIC_SPOOL);
 				output.accept(ModItems.MAGNETIC_TAPE);

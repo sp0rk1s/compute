@@ -36,8 +36,11 @@ public class ModItems {
 	public static final DeferredItem<Item> LARGE_SPOOL =
 		ITEMS.registerItem(LargeSpoolItem.ID, LargeSpoolItem::new);
 
-	public static final DeferredItem<Item> MAGNETIC_SPOOL =
-		ITEMS.registerItem(MagneticSpoolItem.ID, MagneticSpoolItem::new);
+	public static final DeferredItem<DiskItem> MAGNETIC_SPOOL =
+		ITEMS.registerItem("magnetic_spool", DiskItem::new);
+
+	public static final DeferredItem<DiskItem> MAGNETIC_DISK =
+		ITEMS.registerItem("magnetic_disk", DiskItem::new);
 
 
 	public static final DeferredItem<Item> PUNCH_CARD_BUNDLE =
