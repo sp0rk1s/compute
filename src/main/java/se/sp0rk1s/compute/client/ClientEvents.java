@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 // Compute
-import se.sp0rk1s.compute.BlockEntityWithoutLevelRenderer.HighSpeedTapeDriveBlockEntityWithoutLevelRenderer;
+import se.sp0rk1s.compute.BlockEntityWithoutLevelRenderer.*;
 import se.sp0rk1s.compute.Compute;
 import se.sp0rk1s.compute.client.renderer.HighSpeedTapeDriveRenderer;
 import se.sp0rk1s.compute.client.renderer.TapeDriveRenderer;
@@ -41,21 +41,33 @@ public class ClientEvents {
 	@SubscribeEvent
 	public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
 		event.registerItem(new IClientItemExtensions() {
-			private HighSpeedTapeDriveBlockEntityWithoutLevelRenderer renderer;
+			private HighSpeedTapeDriveBlockEntityWithoutLevelRenderer highSpeedTapeDriveRenderer;
 
 			@Override
 			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				if (renderer == null) {
+				if (highSpeedTapeDriveRenderer == null) {
 					Minecraft minecraft = Minecraft.getInstance();
-					renderer = new HighSpeedTapeDriveBlockEntityWithoutLevelRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
-				}
-				return renderer;
+					highSpeedTapeDriveRenderer = new HighSpeedTapeDriveBlockEntityWithoutLevelRenderer(
+						minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels()
+					);
+				} return highSpeedTapeDriveRenderer;
 			}
 		}, ModItems.HIGH_SPEED_TAPE_DRIVE_ITEM.get());
-	}
 
-	@SubscribeEvent
-	public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+		event.registerItem(new IClientItemExtensions() {
+			private TapeDriveBlockEntityWithoutLevelRenderer tapeDriveRenderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (tapeDriveRenderer == null) {
+					Minecraft minecraft = Minecraft.getInstance();
+					tapeDriveRenderer = new TapeDriveBlockEntityWithoutLevelRenderer(
+						minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels()
+					);
+				} return tapeDriveRenderer;
+			}
+		}, ModItems.TAPE_DRIVE_ITEM.get());
+
 		event.registerFluidType(new IClientFluidTypeExtensions() {
 			private static final ResourceLocation STILL =
 				ResourceLocation.fromNamespaceAndPath(Compute.MOD_ID, "block/magnetic_slurry_still");

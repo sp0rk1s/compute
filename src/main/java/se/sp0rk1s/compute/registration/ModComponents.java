@@ -34,4 +34,10 @@ public class ModComponents {
 		.persistent(ExtraCodecs.POSITIVE_INT)
 		.networkSynchronized(ByteBufCodecs.INT)
 		.build());
+
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> COMPUTER_ID =
+		COMPONENTS.register("computer_id", () -> DataComponentType.<Integer>builder()
+			.persistent(ExtraCodecs.POSITIVE_INT)
+			.networkSynchronized(ByteBufCodecs.INT)
+			.build());
 }

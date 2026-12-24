@@ -19,9 +19,9 @@ public class ModCreativeTabs {
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTE_TAB =
 		CREATIVE_TABS.register("compute_tab", () -> CreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.compute"))
-			.icon(() -> new ItemStack(ModItems.MAGNETIC_SPOOL.get()))
+			.icon(() -> new ItemStack(ModItems.TAPE_DRIVE_ITEM.get()))
 			.displayItems((params, output) -> {
-				output.accept(ModBlocks.COMPUTER);
+				output.accept(ModItems.COMPUTER_ITEM);
 				output.accept(ModItems.TAPE_DRIVE_ITEM);
 				output.accept(ModItems.HIGH_SPEED_TAPE_DRIVE_ITEM);
 

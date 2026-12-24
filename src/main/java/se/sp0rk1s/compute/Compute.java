@@ -18,9 +18,7 @@ import org.slf4j.Logger;
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(Compute.MOD_ID)
 public class Compute {
-
     public static final String MOD_ID = "compute";
-
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Compute(IEventBus modBus, ModContainer container) {

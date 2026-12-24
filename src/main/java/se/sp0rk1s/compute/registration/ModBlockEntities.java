@@ -30,8 +30,8 @@ public final class ModBlockEntities {
 			BlockEntityType.Builder.of(HighSpeedTapeDriveBlockEntity::new, ModBlocks.HIGH_SPEED_TAPE_DRIVE.get()).build(null)
 		);
 
-	public static final Supplier<BlockEntityType<ComputerBlockEntity>> COMPUTER =
-		BLOCK_ENTITIES.register(ComputerBlock.ID, () ->
-			BlockEntityType.Builder.of(ComputerBlockEntity::new, ModBlocks.COMPUTER.get()).build(null)
+	public static final Supplier<BlockEntityType<VacuumTubeComputerBlockEntity>> COMPUTER =
+		BLOCK_ENTITIES.register(VacuumTubeComputerBlock.ID, () ->
+			BlockEntityType.Builder.of(VacuumTubeComputerBlockEntity::new, ModBlocks.COMPUTER.get()).build(null)
 		);
 }

@@ -26,8 +26,8 @@ public final class ModBlocks {
 	public static final DeferredBlock<HighSpeedTapeDriveBlock> HIGH_SPEED_TAPE_DRIVE =
 		BLOCKS.registerBlock(HighSpeedTapeDriveBlock.ID, HighSpeedTapeDriveBlock::new);
 
-	public static final DeferredBlock<ComputerBlock> COMPUTER =
-		BLOCKS.registerBlock(ComputerBlock.ID, ComputerBlock::new);
+	public static final DeferredBlock<VacuumTubeComputerBlock> COMPUTER =
+		BLOCKS.registerBlock(VacuumTubeComputerBlock.ID, VacuumTubeComputerBlock::new);
 
 
 	// OTHER

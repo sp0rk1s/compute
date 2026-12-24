@@ -33,9 +33,6 @@ public class ModItems {
 	public static final DeferredItem<Item> MAGNETIC_TAPE =
 		ITEMS.registerItem(MagneticTapeItem.ID, MagneticTapeItem::new);
 
-	public static final DeferredItem<Item> LARGE_SPOOL =
-		ITEMS.registerItem(LargeSpoolItem.ID, LargeSpoolItem::new);
-
 	public static final DeferredItem<DiskItem> MAGNETIC_SPOOL =
 		ITEMS.registerItem("magnetic_spool", DiskItem::new);
 
@@ -68,6 +65,9 @@ public class ModItems {
 	public static final DeferredItem<Item> PLASTIC_SHEET =
 		ITEMS.registerItem("plastic_sheet", Item::new);
 
+	public static final DeferredItem<Item> LARGE_SPOOL =
+		ITEMS.registerItem("large_spool", Item::new);
+
 
 	// OTHER
 
@@ -78,5 +78,5 @@ public class ModItems {
 		ITEMS.registerSimpleBlockItem(HighSpeedTapeDriveBlock.ID, ModBlocks.HIGH_SPEED_TAPE_DRIVE);
 
 	public static final DeferredItem<BlockItem> COMPUTER_ITEM =
-		ITEMS.registerSimpleBlockItem(ComputerBlock.ID, ModBlocks.COMPUTER);
+		ITEMS.registerSimpleBlockItem(VacuumTubeComputerBlock.ID, ModBlocks.COMPUTER);
 }

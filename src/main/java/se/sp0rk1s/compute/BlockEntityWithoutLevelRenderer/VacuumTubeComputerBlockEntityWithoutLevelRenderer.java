@@ -16,15 +16,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import se.sp0rk1s.compute.blockEntities.ComputerBlockEntity;
+import se.sp0rk1s.compute.blockEntities.VacuumTubeComputerBlockEntity;
 import se.sp0rk1s.compute.registration.ModBlocks;
 
-public class ComputerBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
+public class VacuumTubeComputerBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
 	//private final BlockEntityRenderDispatcher dispatcher;
 	private final BlockRenderDispatcher blockRenderer;
-	private ComputerBlockEntity dummyBlockEntity;
+	private VacuumTubeComputerBlockEntity dummyBlockEntity;
 
-	public ComputerBlockEntityWithoutLevelRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
+	public VacuumTubeComputerBlockEntityWithoutLevelRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
 		super(dispatcher, modelSet);
 		//this.dispatcher = dispatcher;
 		this.blockRenderer = Minecraft.getInstance().getBlockRenderer();

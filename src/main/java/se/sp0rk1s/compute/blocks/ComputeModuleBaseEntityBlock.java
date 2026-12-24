@@ -1,7 +1,9 @@
 package se.sp0rk1s.compute.blocks;
 
 // Minecraft
+
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -12,33 +14,30 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-
-// Compute
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import se.sp0rk1s.compute.blockEntities.ComputerBlockEntity;
+import se.sp0rk1s.compute.blockEntities.VacuumTubeComputerBlockEntity;
 
-// Java
 import javax.annotation.Nullable;
 
-public class ComputerBlock extends BaseEntityBlock {
-    public static final String ID = "computer";
+// Compute
+// Java
+
+public class ComputeModuleBaseEntityBlock extends BaseEntityBlock {
+    public static final String ID = "vacuum_tube_computer";
     public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
-    public static final MapCodec<ComputerBlock> CODEC = simpleCodec(ComputerBlock::new);
+    public static final MapCodec<ComputeModuleBaseEntityBlock> CODEC = simpleCodec(ComputeModuleBaseEntityBlock::new);
 
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
-    public static final BooleanProperty HEAD = BooleanProperty.create("head");
 
-    public ComputerBlock(BlockBehaviour.Properties properties) {
+    public ComputeModuleBaseEntityBlock(Properties properties) {
         super(properties
           .destroyTime(4.0f)
           .explosionResistance(3.0f)
@@ -48,7 +47,6 @@ public class ComputerBlock extends BaseEntityBlock {
           .setValue(HALF, DoubleBlockHalf.LOWER)
           .setValue(FACING, Direction.NORTH)
           .setValue(ON, false)
-          .setValue(HEAD, false)
         );
     }
 
@@ -59,7 +57,7 @@ public class ComputerBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HALF, FACING, ON, HEAD);
+        builder.add(HALF, FACING, ON);
     }
 
     @Override
@@ -98,7 +96,7 @@ public class ComputerBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER
-          ? new ComputerBlockEntity(pos, state)
+          ? new VacuumTubeComputerBlockEntity(pos, state)
           : null;
     }
 

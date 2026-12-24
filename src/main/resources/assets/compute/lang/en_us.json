@@ -16,6 +16,7 @@
   "item.compute.magnetic_spool": "Magnetic Spool",
   "item.compute.magnetic_tape": "Magnetic Tape",
   "item.compute.plastic_film": "Plastic Film",
+  "item.compute.plastic_sheet": "Plastic Sheet",
   "item.compute.punch_card_bundle": "Punch Card Bundle",
 
   "item.compute.random_access_memory_module": "Random Access Memory",
@@ -29,6 +30,7 @@
   "block.compute.rose_glass_pane": "Rose Glass Pane",
 
   "block.compute.computer": "Computer",
+  "block.compute.vacuum_tube_computer": "Vacuum Tube Computer",
 
   "block.compute.drum_drive": "Drum Drive",
   "block.compute.tape_drive": "Tape Drive",

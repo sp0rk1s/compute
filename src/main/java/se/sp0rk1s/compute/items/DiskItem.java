@@ -8,15 +8,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.storage.LevelResource;
 import se.sp0rk1s.compute.logic.Utility;
 import se.sp0rk1s.compute.registration.ModComponents;
 
+import java.nio.file.Path;
 import java.util.List;
 
 import static se.sp0rk1s.compute.registration.ModComponents.DISK_CAPACITY;
 
 public class DiskItem extends Item {
-	public static final String ID = "magnetic_spool";
+	private static Path Directory;
 
 	public DiskItem(Properties properties) {
 		super(properties
